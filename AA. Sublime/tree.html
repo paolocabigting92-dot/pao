@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Family Tree</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="tree-page">
+    <div class="header-nav">
+        <a href="index.html" class="back-btn">← BACK TO HOME</a>
+    </div>
+    
+    <div class="tree-container fade-in">
+        <div class="row">
+            <div class="card cyan-glow" onclick="showInfo('Dhon', 'April 12, 1976', 'tatay.png', 'Father', 'A resilient and selfless father...')">
+                <img src="tatay.jpg">
+                <div class="card-text"><h3>Dhon</h3><p>Father</p></div>
+            </div>
+            <div class="card orange-glow" onclick="showInfo('Christina', 'Nov 14, 1975', 'mama.jpg', 'Mother', 'A devoted and compassionate housewife...')">
+                <img src="mama.jpg">
+                <div class="card-text"><h3>Christina</h3><p>Mother</p></div>
+            </div>
+        </div>
+
+        <div class="v-line"></div>
+
+        <div class="row">
+            <div class="card cyan-glow" onclick="showInfo('Patricia', 'May 4, 1996', 'patricia.jpg', 'Eldest', 'Accountant...')">
+                <img src="patricia.jpg"><div class="card-text"><h3>Patricia</h3><p>Eldest</p></div>
+            </div>
+            <div class="card orange-glow" onclick="showInfo('Rowie', 'Nov 11, 1996', 'rowie.png', 'Spouse', 'Accountant...')">
+                <img src="rowie.jpg"><div class="card-text"><h3>Rowie</h3><p>Spouse</p></div>
+            </div>
+            <div class="card orange-glow" onclick="showInfo('Pamela', 'June 10, 2003', 'pamela.jpg', 'Second', 'Teacher...')">
+                <img src="pamela.jpg"><div class="card-text"><h3>Pamela</h3><p>Second</p></div>
+            </div>
+            <div class="card cyan-glow" onclick="showInfo('Paolo', 'Sept 9, 2005', 'paolo.jpg', 'Third', 'BSIT Student...')">
+                <img src="paolo.jpg"><div class="card-text"><h3>Paolo</h3><p>Third</p></div>
+            </div>
+            <div class="card orange-glow" onclick="showInfo('Pauleene', 'Dec 7, 2007', 'pauleene.jpg', 'Youngest', 'Grade 12...')">
+                <img src="pauleene.jpg"><div class="card-text"><h3>Pauleene</h3><p>Youngest</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" onclick="closePanel()">
+        <div id="sidePanel" class="side-panel" onclick="event.stopPropagation()">
+            <div class="panel-gradient"></div>
+            <span class="close-btn" onclick="closePanel()">&times;</span>
+            <div class="panel-content">
+                <h2 id="panelName"></h2>
+                <div class="info-grid">
+                    <div class="info-item"><strong>Born</strong><span id="panelDate"></span></div>
+                    <div class="info-item"><strong>Role</strong><span id="panelRole"></span></div>
+                </div>
+                <div class="about-section">
+                    <p id="panelInfo"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showInfo(name, date, imgSrc, role, info) {
+            document.getElementById("panelName").innerText = name;
+            document.getElementById("panelDate").innerText = date;
+            document.getElementById("panelRole").innerText = role;
+            document.getElementById("panelInfo").innerText = info;
+            
+            const panel = document.getElementById("sidePanel");
+            panel.style.backgroundImage = "linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('" + imgSrc + "')";
+            
+            document.getElementById("modalOverlay").classList.add("open");
+        }
+
+        function closePanel() { 
+            document.getElementById("modalOverlay").classList.remove("open"); 
+        }
+    </script>
+</body>
+</html>
